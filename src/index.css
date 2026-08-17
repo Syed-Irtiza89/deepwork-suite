@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0b3d3a;
+  --color-ink-soft: #16514d;
+  --color-sand: #efe7d6;
+  --color-cream: #f7f2e8;
+  --color-sage: #c5d1be;
+  --color-moss: #7d9b88;
+  --color-gold: #c4a574;
+  --color-mist: #e4ddd0;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+  background: #efe7d6;
+  color: #0b3d3a;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  max-width: none;
+  text-align: initial;
+  border: 0;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: #0b3d3a;
+  color: #efe7d6;
+}
+
+input[type='range'] {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #c5d1be;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #0b3d3a;
+  border: 2px solid #efe7d6;
+  cursor: pointer;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
